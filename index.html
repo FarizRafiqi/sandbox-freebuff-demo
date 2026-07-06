@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandbox Freebuff Demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+  .card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 48px; max-width: 520px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
+  h1 { margin: 0 0 12px; font-size: 2rem; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  p { color: #94a3b8; line-height: 1.6; }
+  .badge { display: inline-block; margin-top: 24px; padding: 8px 16px; border-radius: 9999px; background: rgba(56,189,248,0.1); color: #38bdf8; font-size: 0.85rem; border: 1px solid rgba(56,189,248,0.2); }
+  .meta { margin-top: 32px; font-size: 0.8rem; color: #64748b; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sandbox Freebuff Demo</h1>
+    <p>Hello from your first automated coding + deploy workflow. This page was pushed to GitHub and deployed to Coolify automatically.</p>
+    <div class="badge">Built with Hermes + Freebuff + Coolify</div>
+    <div class="meta" id="meta"></div>
+  </div>
+  <script>document.getElementById('meta').textContent = 'Deployed at ' + new Date().toUTCString();</script>
+</body>
+</html>
