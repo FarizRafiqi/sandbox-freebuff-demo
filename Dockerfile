@@ -9,6 +9,6 @@ RUN npm install --production=false
 
 COPY . .
 
-EXPOSE 3000
+EXPOSE 80
 
-CMD ["serve", ".", "-l", "3000"]
+CMD ["serve", ".", "-l", "80"]
