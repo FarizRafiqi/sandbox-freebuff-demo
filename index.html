@@ -1,25 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sandbox Freebuff Demo</title>
-<style>
-  body { font-family: system-ui, sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); color: #e2e8f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
-  .card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 48px; max-width: 520px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
-  h1 { margin: 0 0 12px; font-size: 2rem; background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  p { color: #94a3b8; line-height: 1.6; }
-  .badge { display: inline-block; margin-top: 24px; padding: 8px 16px; border-radius: 9999px; background: rgba(56,189,248,0.1); color: #38bdf8; font-size: 0.85rem; border: 1px solid rgba(56,189,248,0.2); }
-  .meta { margin-top: 32px; font-size: 0.8rem; color: #64748b; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandbox — Build What Matters</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-20px)' },
+            },
+            glow: {
+              '0%': { boxShadow: '0 0 5px rgba(56,189,248,0.5)' },
+              '100%': { boxShadow: '0 0 20px rgba(129,140,248,0.8)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    .glass {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gradient-text {
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
 </head>
-<body>
-  <div class="card">
-    <h1>Sandbox Freebuff Demo</h1>
-    <p>Hello from your first automated coding + deploy workflow. This page was pushed to GitHub and deployed to Coolify automatically.</p>
-    <div class="badge">Built with Hermes + Freebuff + Coolify</div>
-    <div class="meta" id="meta"></div>
-  </div>
-  <script>document.getElementById('meta').textContent = 'Deployed at ' + new Date().toUTCString();</script>
+<body class="bg-[#050b14] text-slate-200 min-h-screen antialiased selection:bg-sky-500/30 selection:text-white">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 border-b border-white/5 bg-[#050b14]/70 backdrop-blur-md z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-sky-500/20">S</div>
+        <span class="font-bold text-lg tracking-tight text-white">Sandbox</span>
+        <span class="text-[10px] font-mono bg-sky-500/10 text-sky-400 border border-sky-500/20 px-2 py-0.5 rounded-full ml-1">BETA</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#workflow" class="hover:text-white transition">Workflow</a>
+        <a href="#status" class="hover:text-white transition">Status</a>
+        <a href="https://github.com/FarizRafiqi/sandbox-freebuff-demo" target="_blank" class="hover:text-white transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23 1.095-.323 2.275-.495 3.405-.495s2.31.172 3.405.495c2.295-1.56 3.3-1.23 3.3-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 px-6 overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-sky-500/20 rounded-full blur-[120px] pointer-events-none"></div>
+      <div class="relative max-w-7xl mx-auto">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300 text-xs font-medium mb-8 animate-pulse-slow">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-sky-500"></span>
+            </span>
+            Hermes Agent — Autodeploy Active
+          </div>
+          <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6">
+            Ship from idea<br />
+            to <span class="gradient-text">production</span><br />
+            in minutes.
+          </h1>
+          <p class="text-lg md:text-xl text-slate-400 leading-relaxed max-w-2xl mb-10">
+            Sandbox turns every code change into a live deployment. Built with Hermes AI, Freebuff CLI, and Coolify — so you can focus on building, not wiring infrastructure.
+          </p>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="https://sandbox.farizrafiqi.dev" class="group inline-flex items-center gap-2 px-6 py-3.5 bg-white text-black font-semibold rounded-full hover:bg-slate-200 transition-all hover:shadow-lg hover:shadow-white/20">
+              Open App
+              <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="https://github.com/FarizRafiqi/sandbox-freebuff-demo" target="_blank" class="inline-flex items-center gap-2 px-6 py-3.5 glass text-white font-medium rounded-full hover:border-white/20 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23 1.095-.323 2.275-.495 3.405-.495s2.31.172 3.405.495c2.295-1.56 3.3-1.23 3.3-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              Star on GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4">One workflow. <span class="gradient-text">Endless products.</span></h2>
+          <p class="text-slate-400 max-w-2xl mx-auto">No manual deploys. No config drift. Every push to main goes live automatically.</p>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="glass rounded-2xl p-8 md:p-10 transition hover:border-sky-400/20">
+            <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-6 text-sky-400">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Instant Deploy</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Push to GitHub → Coolify builds and releases. Your app is live in seconds, not minutes.</p>
+          </div>
+          <div class="glass rounded-2xl p-8 md:p-10 transition hover:border-indigo-400/20">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-6 text-indigo-400">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Auto Subdomain</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Every app gets its own `{app}.farizrafiqi.dev`. No DNS edits, no waiting for propagation.</p>
+          </div>
+          <div class="glass rounded-2xl p-8 md:p-10 transition hover:border-violet-400/20">
+            <div class="w-12 h-12 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center mb-6 text-violet-400">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <h3 class="text-lg font-semibold text-white mb-2">Tunnel Protected</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Served through Cloudflare Tunnel — no exposed ports, no IP leaks, DDoS protected by default.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow / Status -->
+    <section id="workflow" class="py-20 px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">From repo to runtime, <span class="gradient-text">fully automated.</span></h2>
+            <p class="text-slate-400 mb-8 leading-relaxed">Sandbox wraps the full stack: coding assistant, Git push, and Coolify deployment — orchestrated by Hermes Agent.</p>
+            <ul class="space-y-4 mb-10">
+              <li class="flex items-start gap-3">
+                <div class="mt-0.5 w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">1</div>
+                <div><p class="text-white font-medium text-sm">Init</p><p class="text-slate-500 text-xs mt-1">Create repo under <code class="font-mono text-sky-400">farizrafiqi/sandbox-*</code></p></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="mt-0.5 w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">2</div>
+                <div><p class="text-white font-medium text-sm">Code</p><p class="text-slate-500 text-xs mt-1">Edit locally with <code class="font-mono text-sky-400">freebuff</code> or AI agents</p></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="mt-0.5 w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">3</div>
+                <div><p class="text-white font-medium text-sm">Push</p><p class="text-slate-500 text-xs mt-1"><code class="font-mono text-sky-400">git push origin main</code> triggers Coolify</p></div>
+              </li>
+              <li class="flex items-start gap-3">
+                <div class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px] font-bold shrink-0">✓</div>
+                <div><p class="text-white font-medium text-sm">Live</p><p class="text-slate-500 text-xs mt-1">Reachable at <code class="font-mono text-sky-400" id="live-url">sandbox.farizrafiqi.dev</code></p></div>
+              </li>
+            </ul>
+          </div>
+          <div id="status" class="glass rounded-2xl p-1">
+            <div class="bg-[#080d19] rounded-xl p-5 border border-white/5">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                  <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+                  <span class="text-xs font-mono text-emerald-400">DEPLOYMENT HEALTHY</span>
+                </div>
+                <span class="text-[10px] font-mono text-slate-500">LOCALHOST-SANDBOX</span>
+              </div>
+              <div class="space-y-2 font-mono text-xs text-slate-400">
+                <div class="flex justify-between"><span>status</span><span class="text-emerald-400">running</span></div>
+                <div class="flex justify-between"><span>build</span><span class="text-slate-300">dockerfile</span></div>
+                <div class="flex justify-between"><span>domain</span><span class="text-sky-400">sandbox.farizrafiqi.dev</span></div>
+                <div class="flex justify-between"><span>commit</span><span class="text-slate-500" id="commit-sha">loading...</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/5">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2 text-sm text-slate-500">
+          <div class="w-6 h-6 rounded-md bg-gradient-to-br from-sky-400 to-indigo-500 flex items-center justify-center text-white font-bold text-xs">S</div>
+          <span>Sandbox Startup © 2026</span>
+        </div>
+        <div class="text-xs text-slate-600">
+          Powered by <a href="#" class="text-slate-400 hover:text-white transition">Hermes Agent</a> · <a href="#" class="text-slate-400 hover:text-white transition">Freebuff</a> · <a href="#" class="text-slate-400 hover:text-white transition">Coolify</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+  <script>
+    async function loadMeta() {
+      try {
+        const meta = document.getElementById('meta');
+        if (!meta) return;
+        const r = await fetch('/status.json');
+        if (r.ok) {
+          const d = await r.json();
+          const shaEl = document.getElementById('commit-sha');
+          if (shaEl) shaEl.textContent = (d.sha || '').slice(0, 7);
+          meta.textContent = 'Deployed at ' + new Date(d.deployed_at || Date.now()).toUTCString();
+        } else {
+          meta.textContent = 'Deployed at ' + new Date().toUTCString();
+        }
+      } catch (e) {
+        const meta = document.getElementById('meta');
+        if (meta) meta.textContent = 'Deployed at ' + new Date().toUTCString();
+      }
+    }
+    loadMeta();
+  </script>
 </body>
 </html>
