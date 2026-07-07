@@ -1,0 +1,12 @@
+name: Deploy
+on:
+  push:
+    branches: [main, develop]
+jobs:
+  deploy:
+    uses: FarizRafiqi/coolify-actions/.github/workflows/deploy.yml@main
+    with:
+      port: "80"
+      buildpack: dockerfile
+    secrets:
+      COOLIFY_API_TOKEN: ${{ secrets.COOLIFY_API_TOKEN }}
